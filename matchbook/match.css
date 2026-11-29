@@ -1,4 +1,5 @@
-
+/* Matchbook pages (site/matchbook): the private file in the Fee Schedule's paper style.
+   Classes keep the cade- prefix from the first match (2026-10-02) so old fragments still fit. */
 .cade-hello { font-style: italic; }
 .cade-min { margin: 1rem 0 0.4rem; }
 .cade-fees { width: 100%; border-collapse: collapse; margin: 0 0 1.2rem; font-size: 0.95rem; }
@@ -8,3 +9,14 @@
 .cade-fees tfoot td { border-bottom: 0; }
 .cade-total td { border-top: 2px solid currentColor; font-weight: bold; }
 .match-deadline { margin-top: 2rem; font-style: italic; opacity: 0.75; }
+
+/* Tap-to-enlarge for pictures in a file (owner, 2026-11-29). */
+.mb-zoomable { cursor: zoom-in; }
+.mb-zoom { position: fixed; inset: 0; z-index: 1000; display: flex; overflow: auto; background: rgba(0, 0, 0, 0.94); -webkit-overflow-scrolling: touch; }
+.mb-zoom[hidden] { display: none; }
+.mb-zoom img { margin: auto; max-width: 100vw; max-height: 100vh; width: auto; height: auto; box-shadow: none; border: 0; cursor: zoom-in; }
+.mb-zoom img.mb-zoom-full { max-width: none; max-height: none; width: 220vw; cursor: zoom-out; }
+@media (min-width: 900px) { .mb-zoom img.mb-zoom-full { width: 160vw; } }
+.mb-zoom-hint { position: fixed; left: 0; right: 0; bottom: 0.75rem; margin: 0; text-align: center; color: #eadfca; font: 0.85rem "Courier New", Courier, "Nimbus Mono PS", monospace; pointer-events: none; text-shadow: 0 1px 2px #000; }
+html.mb-zoom-open { overflow: hidden; }
+
