@@ -12,6 +12,8 @@
 
 /* Tap-to-enlarge for pictures in a file (owner, 2026-11-29). */
 .mb-zoomable { cursor: zoom-in; }
+/* No iOS long-press save/share/copy menu on file pictures (owner, 2026-11-29: keeps them anonymous). */
+.match-body img, .mb-zoom img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
 .mb-zoom { position: fixed; inset: 0; z-index: 1000; display: flex; overflow: auto; background: rgba(0, 0, 0, 0.94); -webkit-overflow-scrolling: touch; }
 .mb-zoom[hidden] { display: none; }
 .mb-zoom img { margin: auto; max-width: 100vw; max-height: 100vh; width: auto; height: auto; box-shadow: none; border: 0; cursor: zoom-in; }

@@ -100,6 +100,8 @@
         document.documentElement.classList.add("mb-zoom-open");
         ov.focus();
       }
+      im.setAttribute("draggable", "false");
+      im.addEventListener("contextmenu", function (e) { e.preventDefault(); });
       im.addEventListener("click", open);
       im.addEventListener("keydown", function (e) {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
@@ -107,6 +109,8 @@
     });
     ov.tabIndex = -1;
     ov.addEventListener("click", function (e) { if (e.target === ov) { close(); } });
+    big.setAttribute("draggable", "false");
+    big.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     big.addEventListener("click", function () { big.classList.toggle("mb-zoom-full"); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !ov.hidden) { close(); } });
   }
