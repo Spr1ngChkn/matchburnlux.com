@@ -1,3 +1,7 @@
+/* Courier Prime (SIL OFL, fonts/OFL.txt): Courier for devices without it, e.g. Android (owner 2026-12-10: Courier, globally, always) */
+@font-face { font-family: "Courier Prime"; src: url("fonts/CourierPrime-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("fonts/CourierPrime-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("fonts/CourierPrime-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
 
 .radio {
   display: flex;
@@ -10,7 +14,7 @@
   border: 1px solid rgba(232, 116, 42, 0.45);
   border-radius: 4px;
   background: rgba(0, 0, 0, 0.55);
-  font-family: "Courier New", Courier, monospace;
+  font-family: "Courier New", Courier, "Courier Prime", monospace;
   color: #e9dfcf;
 }
 

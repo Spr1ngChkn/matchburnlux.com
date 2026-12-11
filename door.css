@@ -1,3 +1,7 @@
+/* Courier Prime (SIL OFL, fonts/OFL.txt): Courier for devices without it, e.g. Android (owner 2026-12-10: Courier, globally, always) */
+@font-face { font-family: "Courier Prime"; src: url("fonts/CourierPrime-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("fonts/CourierPrime-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("fonts/CourierPrime-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
 
 
 :root {
@@ -41,7 +45,7 @@ body {
   background: var(--ink);
   color: var(--gold);
   
-  font-family: "Courier New", Courier, "Nimbus Mono PS", "Courier 10 Pitch", monospace;
+  font-family: "Courier New", Courier, "Courier Prime", "Nimbus Mono PS", "Courier 10 Pitch", monospace;
 }
 
 .hallway {
@@ -679,15 +683,15 @@ body {
 }
 
 .card-message { margin: 0 0 0.6em; display: flex; flex-direction: column; align-items: center; gap: 0.4em; text-align: center; }
-.card-message label { font-family: "Courier New", Courier, "Nimbus Mono PS", "Courier 10 Pitch", monospace; font-size: 0.85em; letter-spacing: 0.08em; text-transform: uppercase; }
+.card-message label { font-family: "Courier New", Courier, "Courier Prime", "Nimbus Mono PS", "Courier 10 Pitch", monospace; font-size: 0.85em; letter-spacing: 0.08em; text-transform: uppercase; }
 .card-message textarea {
-  width: 100%; font-family: "Courier New", Courier, "Nimbus Mono PS", "Courier 10 Pitch", monospace; font-size: 0.9em;
+  width: 100%; font-family: "Courier New", Courier, "Courier Prime", "Nimbus Mono PS", "Courier 10 Pitch", monospace; font-size: 0.9em;
   background: #f4ead6; color: #1a1411; border: 1px solid #8a6a3e; border-radius: 2px;
   padding: 0.5em; resize: vertical; min-height: 3.8em;
 }
 .card-message textarea:focus-visible { outline: 2px solid #ffb35c; outline-offset: 1px; }
 .card-message button {
-  align-self: center; font-family: "Courier New", Courier, "Nimbus Mono PS", "Courier 10 Pitch", monospace; font-weight: 700;
+  align-self: center; font-family: "Courier New", Courier, "Courier Prime", "Nimbus Mono PS", "Courier 10 Pitch", monospace; font-weight: 700;
   background: #1a1411; color: #ffb35c; border: 1px solid #ffb35c; padding: 0.35em 0.9em; cursor: pointer;
 }
 .card-message button:focus-visible { outline: 2px solid #ffb35c; outline-offset: 2px; }
@@ -863,7 +867,7 @@ body {
     linear-gradient(180deg, transparent 0 62%, var(--brass) 62% 70%, transparent 70%), 
     var(--card, #efe4cc);
   color: var(--wood-dark);
-  font-family: "Courier New", Courier, "Nimbus Mono PS", "Courier 10 Pitch", monospace;
+  font-family: "Courier New", Courier, "Courier Prime", "Nimbus Mono PS", "Courier 10 Pitch", monospace;
   font-weight: bold;
   font-size: calc(var(--u) * 4.2);
   letter-spacing: 0.25em;
@@ -1100,7 +1104,7 @@ body {
   border: 0;
   background: #000;
   color: rgba(217, 173, 72, 0.7);
-  font-family: "Courier New", Courier, "Nimbus Mono PS", "Courier 10 Pitch", monospace;
+  font-family: "Courier New", Courier, "Courier Prime", "Nimbus Mono PS", "Courier 10 Pitch", monospace;
   font-size: 0.85rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -1394,7 +1398,7 @@ body {
   justify-content: flex-end;
   background: linear-gradient(90deg, transparent, rgba(255, 170, 90, 0.10));
   color: rgba(255, 190, 120, 0.85);
-  font: bold 3rem/1 "Courier New", Courier, "Nimbus Mono PS", "Courier 10 Pitch", monospace;
+  font: bold 3rem/1 "Courier New", Courier, "Courier Prime", "Nimbus Mono PS", "Courier 10 Pitch", monospace;
   cursor: pointer;
   opacity: 0;
   transition: opacity 0.8s ease;
@@ -1823,9 +1827,94 @@ body.door-page:not(.se-page):not(.sm-page) .note-card {
 /* The MBL match on the glass, under the gold line (owner, 2026-11-04). */
 .glass-match {
   display: block;
-  width: calc(var(--u) * 24);
+  width: calc(var(--u) * 40);
   height: auto;
-  margin: calc(var(--u) * -6) auto calc(var(--u) * 2);
+  margin: calc(var(--u) * -12) auto calc(var(--u) * 2);
+  transform: translateY(calc(var(--u) * -10)); /* owner 2026-12-10: "raise the match logo" */
   opacity: 0.92;
   filter: drop-shadow(0 0 calc(var(--u) * 0.6) rgba(232, 169, 72, 0.35));
 }
+
+/* IgIm gate: tap lights a fuse, sparks at the words, golden light into the hallway, 7 s (owner, 2026-12-10). */
+.entry-gate.is-lit {
+  pointer-events: none;
+  animation: gate-to-hall 7s linear forwards, gate-words 7s linear forwards;
+}
+@keyframes gate-to-hall {
+  0%, 30% { background-color: #000; }
+  60%     { background-color: rgba(40, 22, 4, 0.55); }
+  100%    { background-color: rgba(0, 0, 0, 0); }
+}
+@keyframes gate-words {
+  0%   { color: rgba(232, 186, 82, 0.9); text-shadow: 0 0 10px rgba(240, 138, 60, 0.35); }
+  22%  { color: rgba(232, 186, 82, 0.95); text-shadow: 0 0 14px rgba(240, 138, 60, 0.5); }
+  27%  { color: #fff6d6; text-shadow: 0 0 18px #ffd36b, 0 0 60px rgba(255, 170, 60, 0.9); }
+  50%  { color: rgba(255, 228, 160, 0.6); text-shadow: 0 0 30px rgba(255, 190, 90, 0.6); }
+  70%, 100% { color: transparent; text-shadow: none; }
+}
+.gate-gold {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--gx) var(--gy),
+              rgba(255, 236, 180, 0.95) 0, rgba(240, 180, 80, 0.75) 22%, rgba(200, 120, 40, 0.35) 48%, rgba(0, 0, 0, 0) 75%);
+  animation: gate-gold 7s ease-in-out forwards;
+}
+@keyframes gate-gold {
+  0%, 25% { opacity: 0; transform: scale(0.4); }
+  48%     { opacity: 1; transform: scale(1.3); }
+  65%     { opacity: 0.8; transform: scale(1.8); }
+  100%    { opacity: 0; transform: scale(2.2); }
+}
+.gate-fuse {
+  position: absolute;
+  height: 2px;
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+.gate-fuse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(120, 90, 60, 0.9), rgba(170, 130, 80, 0.9));
+  transform-origin: 100% 50%;
+  animation: fuse-burn 1.6s linear forwards;
+}
+.gate-spark {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 20%, #ffd36b 45%, rgba(255, 140, 40, 0) 75%);
+  box-shadow: 0 0 10px 4px rgba(255, 170, 60, 0.8), 0 0 24px 8px rgba(255, 120, 30, 0.35);
+  animation: spark-run 1.6s linear forwards, spark-flick 0.12s steps(2) infinite;
+}
+@keyframes fuse-burn  { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes spark-run  { 0% { left: 0; opacity: 1; } 99% { left: 100%; opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes spark-flick { 0% { transform: scale(1); } 100% { transform: scale(1.5); } }
+.gate-burst {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, #fff 0 15%, #ffd36b 35%, rgba(255, 150, 50, 0) 70%);
+  animation: gate-burst 7s ease-out forwards;
+}
+@keyframes gate-burst {
+  0%, 22% { opacity: 0; transform: scale(0.2); }
+  26%     { opacity: 1; transform: scale(9); }
+  40%     { opacity: 0; transform: scale(16); }
+  100%    { opacity: 0; }
+}
+
+/* MBL glass only (owner, 2026-12-10): text lowered off the silhouette, larger subtitles, wider line. Side doors keep their own glass. */
+body.door-page:not(.sm-page):not(.se-page) .glass-lettering { grid-template-rows: 7.5fr auto 1fr; }
+body.door-page:not(.sm-page):not(.se-page) .glass-above, body.door-page:not(.sm-page):not(.se-page) .glass-below { font-size: calc(var(--u) * 5); }
+body.door-page:not(.sm-page):not(.se-page) .glass-line { border-top-width: calc(var(--u) * 0.6); }

@@ -1205,7 +1205,7 @@ var Hallway = (function () {
   var opened = false;
   var ARRIVAL_MS = 7000;
 
-  function enter() {
+  function enter(ev) {
     if (opened) {
       return;
     }
@@ -1228,13 +1228,55 @@ var Hallway = (function () {
       hallway.classList.add("is-arriving");
     }
 
-    var fadeCss = getComputedStyle(gate).getPropertyValue("--gate-fade").trim();
-    var fadeMs = parseFloat(fadeCss) * (/ms$/.test(fadeCss) ? 1 : 1000) || 7000;
-    if (reduceMotion.matches) { fadeMs = 400; }
-    gate.classList.add("is-fading");
+    // Owner 2026-12-10: the tap lights a fuse at once; it sparks at the words,
+    // then the black fades through golden light into the hallway, 7 s in all.
+    if (reduceMotion.matches || SIDE_DOOR) {
+      gate.classList.add("is-fading");
+      var fadeCss = getComputedStyle(gate).getPropertyValue("--gate-fade").trim();
+      var fadeMs = parseFloat(fadeCss) * (/ms$/.test(fadeCss) ? 1 : 1000) || 7000;
+      window.setTimeout(function () { gate.hidden = true; }, reduceMotion.matches ? 400 : fadeMs);
+      return;
+    }
+    var words = gate.getBoundingClientRect();
+    var range = document.createRange();
+    range.selectNodeContents(gate);
+    var t = range.getBoundingClientRect();
+    var x1 = t.width ? t.left + t.width / 2 : words.width / 2;
+    var y1 = t.height ? t.top + t.height / 2 : words.height / 2;
+    var x0 = (ev && ev.detail) ? ev.clientX : x1 - Math.min(words.width * 0.35, 260);
+    var y0 = (ev && ev.detail) ? ev.clientY : y1 + 60;
+    if (Math.hypot(x1 - x0, y1 - y0) < 60) {
+      x0 = x1 - Math.min(words.width * 0.3, 220);
+      y0 = y1 + 70;
+    }
+    var len = Math.hypot(x1 - x0, y1 - y0);
+    var ang = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI;
+
+    var glow = document.createElement("span");
+    glow.className = "gate-gold";
+    glow.style.setProperty("--gx", x1 + "px");
+    glow.style.setProperty("--gy", y1 + "px");
+    var fuse = document.createElement("span");
+    fuse.className = "gate-fuse";
+    fuse.style.left = x0 + "px";
+    fuse.style.top = y0 + "px";
+    fuse.style.width = len + "px";
+    fuse.style.transform = "rotate(" + ang + "deg)";
+    var spark = document.createElement("span");
+    spark.className = "gate-spark";
+    fuse.appendChild(spark);
+    var burst = document.createElement("span");
+    burst.className = "gate-burst";
+    burst.style.left = x1 + "px";
+    burst.style.top = y1 + "px";
+    gate.appendChild(glow);
+    gate.appendChild(fuse);
+    gate.appendChild(burst);
+    Hallway.burst({ duration: 0.05, filterType: "highpass", freq: 3200, gain: 0.12 });
+    gate.classList.add("is-lit");
     window.setTimeout(function () {
       gate.hidden = true;
-    }, fadeMs);
+    }, 7000);
   }
 
   gate.addEventListener("click", enter);

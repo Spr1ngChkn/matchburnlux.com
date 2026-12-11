@@ -1,3 +1,7 @@
+/* Courier Prime (SIL OFL, fonts/OFL.txt): Courier for devices without it, e.g. Android (owner 2026-12-10: Courier, globally, always) */
+@font-face { font-family: "Courier Prime"; src: url("../fonts/CourierPrime-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("../fonts/CourierPrime-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("../fonts/CourierPrime-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
 /* Matchbook pages (site/matchbook): the private file in the Fee Schedule's paper style.
    Classes keep the cade- prefix from the first match (2026-10-02) so old fragments still fit. */
 .cade-hello { font-style: italic; }
@@ -19,7 +23,7 @@
 .mb-zoom img { margin: auto; max-width: 100vw; max-height: 100vh; width: auto; height: auto; box-shadow: none; border: 0; cursor: zoom-in; }
 .mb-zoom img.mb-zoom-full { max-width: none; max-height: none; width: 220vw; cursor: zoom-out; }
 @media (min-width: 900px) { .mb-zoom img.mb-zoom-full { width: 160vw; } }
-.mb-zoom-hint { position: fixed; left: 0; right: 0; bottom: 0.75rem; margin: 0; text-align: center; color: #eadfca; font: 0.85rem "Courier New", Courier, "Nimbus Mono PS", monospace; pointer-events: none; text-shadow: 0 1px 2px #000; }
+.mb-zoom-hint { position: fixed; left: 0; right: 0; bottom: 0.75rem; margin: 0; text-align: center; color: #eadfca; font: 0.85rem "Courier New", Courier, "Courier Prime", "Nimbus Mono PS", monospace; pointer-events: none; text-shadow: 0 1px 2px #000; }
 html.mb-zoom-open { overflow: hidden; }
 
 
@@ -38,7 +42,7 @@ html.mb-zoom-open { overflow: hidden; }
 .mb-deck { display: none; }
 .mb-show { align-items: center; justify-content: center; }
 .mb-show img.mb-show-img { margin: auto; max-width: 100vw; max-height: 92vh; cursor: default; }
-.mb-show-btn { position: fixed; z-index: 1001; background: rgba(0, 0, 0, 0.55); color: #eadfca; border: 1px solid rgba(234, 223, 202, 0.4); font: 2.2rem/1 "Courier New", Courier, "Nimbus Mono PS", monospace; width: 3rem; height: 3rem; cursor: pointer; }
+.mb-show-btn { position: fixed; z-index: 1001; background: rgba(0, 0, 0, 0.55); color: #eadfca; border: 1px solid rgba(234, 223, 202, 0.4); font: 2.2rem/1 "Courier New", Courier, "Courier Prime", "Nimbus Mono PS", monospace; width: 3rem; height: 3rem; cursor: pointer; }
 .mb-show-btn:disabled { opacity: 0.25; cursor: default; }
 .mb-show-prev { left: 0.5rem; top: 50%; transform: translateY(-50%); }
 .mb-show-next { right: 0.5rem; top: 50%; transform: translateY(-50%); }
@@ -51,4 +55,4 @@ html.mb-zoom-open { overflow: hidden; }
 .mb-show .mb-paper { margin: 3.5rem auto 4rem; width: min(44rem, 92vw); align-self: flex-start; }
 .mb-show .mb-paper[hidden] { display: none; }
 .mb-show img.mb-show-img[hidden] { display: none; }
-.mb-card .mb-thumb-paper { display: block; height: 11rem; margin: 0 0 0.5rem; padding: 0.8rem; background: #efe6d2; color: #2a2118; font: 0.8rem/1.4 "Courier New", Courier, "Nimbus Mono PS", monospace; overflow: hidden; }
+.mb-card .mb-thumb-paper { display: block; height: 11rem; margin: 0 0 0.5rem; padding: 0.8rem; background: #efe6d2; color: #2a2118; font: 0.8rem/1.4 "Courier New", Courier, "Courier Prime", "Nimbus Mono PS", monospace; overflow: hidden; }
