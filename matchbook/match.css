@@ -43,3 +43,12 @@ html.mb-zoom-open { overflow: hidden; }
 .mb-show-prev { left: 0.5rem; top: 50%; transform: translateY(-50%); }
 .mb-show-next { right: 0.5rem; top: 50%; transform: translateY(-50%); }
 .mb-show-close { right: 0.5rem; top: 0.5rem; }
+/* On-page passcode form (The Files archive, 2026-12-10). */
+.match-unlock { margin: 1rem 0; }
+.match-unlock input { font: inherit; padding: 0.35rem 0.5rem; width: 12rem; max-width: 70vw; }
+.match-unlock button { font: inherit; padding: 0.35rem 0.8rem; cursor: pointer; }
+/* Journal pages in the presentation window: The Files' bonded paper (owner, 2026-12-10). */
+.mb-show .mb-paper { margin: 3.5rem auto 4rem; width: min(44rem, 92vw); align-self: flex-start; }
+.mb-show .mb-paper[hidden] { display: none; }
+.mb-show img.mb-show-img[hidden] { display: none; }
+.mb-card .mb-thumb-paper { display: block; height: 11rem; margin: 0 0 0.5rem; padding: 0.8rem; background: #efe6d2; color: #2a2118; font: 0.8rem/1.4 "Courier New", Courier, "Nimbus Mono PS", monospace; overflow: hidden; }

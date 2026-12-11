@@ -132,12 +132,23 @@
     var next = document.createElement("button"); next.type = "button"; next.className = "mb-show-btn mb-show-next"; next.textContent = "›"; next.setAttribute("aria-label", "Next page");
     var shut = document.createElement("button"); shut.type = "button"; shut.className = "mb-show-btn mb-show-close"; shut.textContent = "×"; shut.setAttribute("aria-label", "Close");
     var count = document.createElement("p"); count.className = "mb-zoom-hint";
-    ov.appendChild(big); ov.appendChild(prev); ov.appendChild(next); ov.appendChild(shut); ov.appendChild(count);
+    var paper = document.createElement("div");
+    paper.className = "mb-paper";
+    paper.hidden = true;
+    ov.appendChild(big); ov.appendChild(paper); ov.appendChild(prev); ov.appendChild(next); ov.appendChild(shut); ov.appendChild(count);
     document.body.appendChild(ov);
     var pages = [], at = 0, last = null, title = "";
+    // Pages are pictures (a deck), or typed articles (a journal in The Files' style, 2026-12-10).
     function show() {
-      big.src = pages[at].src;
-      big.alt = pages[at].alt;
+      var pg = pages[at];
+      if (pg.tagName === "IMG") {
+        paper.hidden = true; paper.innerHTML = "";
+        big.hidden = false; big.src = pg.src; big.alt = pg.alt;
+      } else {
+        big.hidden = true; big.removeAttribute("src");
+        paper.innerHTML = ""; paper.appendChild(pg.cloneNode(true)); paper.hidden = false;
+        ov.scrollTop = 0;
+      }
       count.textContent = title + " · " + (at + 1) + " / " + pages.length;
       prev.disabled = at === 0;
       next.disabled = at === pages.length - 1;
@@ -146,6 +157,7 @@
     function close() {
       ov.hidden = true;
       big.removeAttribute("src");
+      paper.innerHTML = "";
       document.documentElement.classList.remove("mb-zoom-open");
       if (last) { last.focus(); }
     }
@@ -155,6 +167,7 @@
         if (!sec) { return; }
         e.preventDefault();
         pages = sec.querySelectorAll("img");
+        if (!pages.length) { pages = sec.querySelectorAll("article"); }
         if (!pages.length) { return; }
         var h = sec.querySelector("h2"); title = h ? h.textContent : "";
         at = 0; last = card; show();
@@ -199,6 +212,29 @@
   var watch = window.setInterval(function () {
     if (Date.now() >= burnAt) { window.clearInterval(watch); toAsh(); }
   }, 15000);
+
+  // A file that opens on its own page (owner, 2026-12-10: the Matchbook Archive in The Files, "Passcode required").
+  var unlock = lock.querySelector("form.match-unlock");
+  if (unlock) {
+    unlock.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var field = unlock.querySelector("input");
+      var typed = field ? field.value.trim().toLowerCase() : "";
+      if (!typed || !window.crypto || !crypto.subtle) { return; }
+      msg.textContent = "Opening the file...";
+      decrypt("payload.json", typed).then(function (html) {
+        if (Date.now() >= burnAt) { toAsh(); return; }
+        body.innerHTML = html;
+        enableZoom(body);
+        enableDecks(body);
+        body.hidden = false;
+        lock.hidden = true;
+      }).catch(function () {
+        msg.textContent = "Passcode required.";
+        if (field) { field.value = ""; field.focus(); }
+      });
+    });
+  }
 
   var pass = null;
   try {
