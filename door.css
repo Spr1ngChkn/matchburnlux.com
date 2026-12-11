@@ -1873,14 +1873,7 @@ body.door-page:not(.se-page):not(.sm-page) .note-card {
   transform-origin: 0 50%;
   pointer-events: none;
 }
-.gate-fuse::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(120, 90, 60, 0.9), rgba(170, 130, 80, 0.9));
-  transform-origin: 100% 50%;
-  animation: fuse-burn 1.6s linear forwards;
-}
+/* No visible cord (owner, 2026-12-11: "remove the physical line"); only the spark travels. */
 .gate-spark {
   position: absolute;
   top: 50%;
@@ -1893,7 +1886,6 @@ body.door-page:not(.se-page):not(.sm-page) .note-card {
   box-shadow: 0 0 10px 4px rgba(255, 170, 60, 0.8), 0 0 24px 8px rgba(255, 120, 30, 0.35);
   animation: spark-run 1.6s linear forwards, spark-flick 0.12s steps(2) infinite;
 }
-@keyframes fuse-burn  { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 @keyframes spark-run  { 0% { left: 0; opacity: 1; } 99% { left: 100%; opacity: 1; } 100% { left: 100%; opacity: 0; } }
 @keyframes spark-flick { 0% { transform: scale(1); } 100% { transform: scale(1.5); } }
 .gate-burst {
