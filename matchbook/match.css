@@ -22,3 +22,24 @@
 .mb-zoom-hint { position: fixed; left: 0; right: 0; bottom: 0.75rem; margin: 0; text-align: center; color: #eadfca; font: 0.85rem "Courier New", Courier, "Nimbus Mono PS", monospace; pointer-events: none; text-shadow: 0 1px 2px #000; }
 html.mb-zoom-open { overflow: hidden; }
 
+
+/* Preview cards: the file's options shown in the first window (owner, 2026-12-10: "3 options should be previewed in the first window"). */
+.mb-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 1.25rem 0 2rem; }
+.mb-card { display: block; text-decoration: none; color: inherit; border: 1px solid rgba(0, 0, 0, 0.25); padding: 0.6rem; background: rgba(255, 255, 255, 0.35); }
+.mb-card:hover, .mb-card:focus { border-color: #000; }
+.mb-card img.mb-thumb { display: block; width: 100%; height: 11rem; object-fit: cover; object-position: top; margin: 0 0 0.5rem; }
+.mb-card b { display: block; }
+.mb-card small { display: block; opacity: 0.75; }
+.mb-section { margin-top: 2.5rem; scroll-margin-top: 1rem; }
+.mb-section figure { margin: 0 0 1rem; }
+.mb-section img { width: 100%; height: auto; display: block; }
+.mb-back { font-size: 0.9rem; }
+/* Presentation window for a file's pages (owner, 2026-12-10). */
+.mb-deck { display: none; }
+.mb-show { align-items: center; justify-content: center; }
+.mb-show img.mb-show-img { margin: auto; max-width: 100vw; max-height: 92vh; cursor: default; }
+.mb-show-btn { position: fixed; z-index: 1001; background: rgba(0, 0, 0, 0.55); color: #eadfca; border: 1px solid rgba(234, 223, 202, 0.4); font: 2.2rem/1 "Courier New", Courier, "Nimbus Mono PS", monospace; width: 3rem; height: 3rem; cursor: pointer; }
+.mb-show-btn:disabled { opacity: 0.25; cursor: default; }
+.mb-show-prev { left: 0.5rem; top: 50%; transform: translateY(-50%); }
+.mb-show-next { right: 0.5rem; top: 50%; transform: translateY(-50%); }
+.mb-show-close { right: 0.5rem; top: 0.5rem; }

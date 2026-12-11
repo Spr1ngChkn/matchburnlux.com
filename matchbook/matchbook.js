@@ -62,7 +62,7 @@
   // Tap or click a picture in the file to see it full screen (owner, 2026-11-29: "make the slides pop out when touched").
   // Tap the picture again for a closer look; tap outside it, or press Esc, to close. Pinch-zoom works too.
   function enableZoom(root) {
-    var imgs = root.querySelectorAll("img");
+    var imgs = Array.prototype.filter.call(root.querySelectorAll("img"), function (im) { return !im.classList.contains("mb-thumb") && !im.closest(".mb-deck"); }); // preview cards link to their section instead (owner, 2026-12-10)
     if (!imgs.length) { return; }
     var ov = document.createElement("div");
     ov.className = "mb-zoom";
@@ -114,6 +114,74 @@
     big.addEventListener("click", function () { big.classList.toggle("mb-zoom-full"); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !ov.hidden) { close(); } });
   }
+  // Preview cards open their file as a presentation window (owner, 2026-12-10: "touching them opens presentations windows").
+  // One page at a time: arrows, swipe, or the buttons; Esc or the close button returns to the cards.
+  function enableDecks(root) {
+    var cards = root.querySelectorAll("a.mb-card[data-deck]");
+    if (!cards.length) { return; }
+    var ov = document.createElement("div");
+    ov.className = "mb-zoom mb-show";
+    ov.hidden = true;
+    ov.setAttribute("role", "dialog");
+    ov.setAttribute("aria-modal", "true");
+    ov.tabIndex = -1;
+    var big = document.createElement("img");
+    big.alt = "";
+    big.className = "mb-show-img";
+    var prev = document.createElement("button"); prev.type = "button"; prev.className = "mb-show-btn mb-show-prev"; prev.textContent = "‹"; prev.setAttribute("aria-label", "Previous page");
+    var next = document.createElement("button"); next.type = "button"; next.className = "mb-show-btn mb-show-next"; next.textContent = "›"; next.setAttribute("aria-label", "Next page");
+    var shut = document.createElement("button"); shut.type = "button"; shut.className = "mb-show-btn mb-show-close"; shut.textContent = "×"; shut.setAttribute("aria-label", "Close");
+    var count = document.createElement("p"); count.className = "mb-zoom-hint";
+    ov.appendChild(big); ov.appendChild(prev); ov.appendChild(next); ov.appendChild(shut); ov.appendChild(count);
+    document.body.appendChild(ov);
+    var pages = [], at = 0, last = null, title = "";
+    function show() {
+      big.src = pages[at].src;
+      big.alt = pages[at].alt;
+      count.textContent = title + " · " + (at + 1) + " / " + pages.length;
+      prev.disabled = at === 0;
+      next.disabled = at === pages.length - 1;
+    }
+    function go(d) { var n = at + d; if (n >= 0 && n < pages.length) { at = n; show(); } }
+    function close() {
+      ov.hidden = true;
+      big.removeAttribute("src");
+      document.documentElement.classList.remove("mb-zoom-open");
+      if (last) { last.focus(); }
+    }
+    Array.prototype.forEach.call(cards, function (card) {
+      card.addEventListener("click", function (e) {
+        var sec = document.getElementById(card.getAttribute("data-deck"));
+        if (!sec) { return; }
+        e.preventDefault();
+        pages = sec.querySelectorAll("img");
+        if (!pages.length) { return; }
+        var h = sec.querySelector("h2"); title = h ? h.textContent : "";
+        at = 0; last = card; show();
+        ov.hidden = false;
+        document.documentElement.classList.add("mb-zoom-open");
+        ov.focus();
+      });
+    });
+    prev.addEventListener("click", function () { go(-1); });
+    next.addEventListener("click", function () { go(1); });
+    shut.addEventListener("click", close);
+    big.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    ov.addEventListener("click", function (e) { if (e.target === ov) { close(); } });
+    document.addEventListener("keydown", function (e) {
+      if (ov.hidden) { return; }
+      if (e.key === "Escape") { close(); }
+      else if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); go(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    });
+    var x0 = null;
+    ov.addEventListener("touchstart", function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    ov.addEventListener("touchend", function (e) {
+      if (x0 === null) { return; }
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { go(dx < 0 ? 1 : -1); }
+    });
+  }
   function toAsh() {
     Array.prototype.forEach.call(document.querySelectorAll(".mb-zoom"), function (z) { z.remove(); });
     document.documentElement.classList.remove("mb-zoom-open");
@@ -144,6 +212,7 @@
     if (Date.now() >= burnAt) { toAsh(); return; }
     body.innerHTML = html;
     enableZoom(body);
+    enableDecks(body);
     body.hidden = false;
     lock.hidden = true;
   }).catch(function () {

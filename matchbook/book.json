@@ -15,6 +15,13 @@
       "status": "ash",
       "struck": "2026-11-30T00:55:16.198280Z",
       "ashed": "2026-12-06T23:25:39.565Z"
+    },
+    {
+      "slug": "lc-1210",
+      "title": "Longevity Curriculum",
+      "burn": "2026-12-24T17:58:00-08:00",
+      "status": "lit",
+      "struck": "2026-12-11T01:58:57.229558Z"
     }
   ]
 }
