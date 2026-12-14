@@ -1122,3 +1122,8 @@ html::after {
 .popout-close { position: fixed; top: 0.6rem; right: 1rem; font-size: 2.4rem; line-height: 1; color: var(--orange-pale); text-decoration: none; }
 .preorder-tag { margin: 0.75rem 0 -0.4rem; color: var(--gold); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
 .preorder-button { display: inline-block; text-align: center; text-decoration: none; }
+
+.shelf{margin:2.6rem 0 0;padding-top:1.4rem;border-top:1px solid currentColor}
+.shelf-name{margin:0 0 .3rem;font-size:1.7rem;letter-spacing:.04em}
+.shelf-line{margin:0 0 1.2rem}
+.shelf-soon{display:inline-block;margin:0;padding:.5rem .9rem;border:1px dashed currentColor}
