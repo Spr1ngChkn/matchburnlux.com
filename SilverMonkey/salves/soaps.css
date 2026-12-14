@@ -1,0 +1,11 @@
+.sm-sheet .sm-sub{margin:-.6rem 0 1.4rem;color:var(--sm-jade);font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.2rem}
+.soap-hero img,.soap-grid img{display:block;width:100%;height:auto;border-radius:.6rem;box-shadow:0 .6rem 1.6rem rgba(0,0,0,.35)}
+.soap-hero{margin:0 0 2.4rem}
+.soap-hero h2,.soap-h{margin:1.2rem 0 .2rem;font-family:Georgia,"Times New Roman",serif;color:var(--sm-silver)}
+.verse{margin:.8rem auto 1.4rem;max-width:34rem;font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+.verse p{margin:0 0 .5rem}
+.soap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.2rem;margin:1rem 0 1.6rem}
+.soap-grid figure{margin:0}
+.soap-grid figcaption{margin-top:.5rem;font-family:Georgia,"Times New Roman",serif}
+.soap-grid figcaption b{display:block;color:var(--sm-silver);font-weight:normal;font-size:1.15rem}
+.soap-grid figcaption span{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sm-jade)}
