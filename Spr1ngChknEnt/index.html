@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+        content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; media-src 'self'; connect-src https://se-door.taila0c073.ts.net; form-action 'none'; base-uri 'none'; object-src 'none'">
   
   <meta name="color-scheme" content="dark">
   <title>Spr1ngChkn Enterprises</title>
@@ -25,8 +25,8 @@
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="../door.css?v=20261216a">
   <link rel="stylesheet" href="../radio.css">
-  <link rel="stylesheet" href="../se.css?v=20261216c">
-  <script src="../door.js?v=20261216b" defer></script>
+  <link rel="stylesheet" href="../se.css?v=20261216d">
+  <script src="../door.js?v=20261216c" defer></script>
   <script src="../radio.js?v=20261023" defer></script>
   <script src="../se.js?v=20261023" defer></script>
 </head>
@@ -132,9 +132,12 @@
       </div>
 
       <p class="info-line se-promise">A written quote first. You choose the parts. Nothing starts without your yes.</p>
+      <p class="info-line se-promise"><b>Repairs need an account, and Recon unlocks it.</b> New clients: your first month counts toward your repair deposit.</p>
+      <p class="info-line"><a class="se-ping" href="#contact">Ping the crew</a></p>
 
       <details class="se-tiers">
       <summary>Memberships, opening soon</summary>
+      <p class="info-line se-promise">Recon unlocks your account. Upgrades go deeper.</p>
       <ul class="se-services">
         <li><span>Recon</span><span>$21/mo</span></li>
         <li><span>Operator</span><span>$67/mo</span></li>
@@ -179,8 +182,9 @@
             <label for="rfi-note">Tell us in chat</label>
             <textarea id="rfi-note" rows="3" maxlength="2000"
                       placeholder="What are we building? Rig, stream, code, timeline."></textarea>
-            <button type="button" id="rfi-send" data-to="spr1ngchkn@matchburnlux.com" data-subject="Incoming transmission (Spr1ngChkn Enterprises)" data-empty="Type a line or two first, then transmit." data-sent="Your mail client should open with the transmission ready to send.">Transmit</button>
-            <p class="rfi-hint" aria-live="polite"><span class="line">Opens your own mail client,</span><span class="line">routed to the crew.</span></p>
+            <div class="hp" aria-hidden="true"><label for="rfi-website">Leave this empty</label><input id="rfi-website" type="text" tabindex="-1" autocomplete="off"></div>
+            <button type="button" id="rfi-send" data-ping="https://se-door.taila0c073.ts.net/ping" data-to="spr1ngchkn@matchburnlux.com" data-subject="Incoming transmission (Spr1ngChkn Enterprises)" data-empty="Type a line or two first, then transmit." data-sent="Your mail client should open with the transmission ready to send.">Transmit</button>
+            <p class="rfi-hint" aria-live="polite"><span class="line">Goes straight to the Bench.</span><span class="line">The crew answers by email.</span></p>
           </div>
 
           <form class="list-signup" hidden method="post" accept-charset="utf-8" autocomplete="on">
@@ -213,7 +217,7 @@
         </div>
       </div>
 
-      <p class="card-privacy">Your transmission travels by your own mail client. Data handling: <a href="../privacy/">Privacy Policy</a>.</p>
+      <p class="card-privacy">Your note and email go to our own computer, so we can answer you. Data handling: <a href="../privacy/">Privacy Policy</a>.</p>
       
       <img class="card-logo se-card-logo" src="../img/se-logo.png" alt="" width="160" height="123">
       <img class="card-logo card-logo--flip se-card-logo" src="../img/se-logo.png" alt="" width="160" height="123">

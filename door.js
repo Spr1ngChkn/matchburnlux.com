@@ -1116,8 +1116,32 @@ var Hallway = (function () {
       var subject = encodeURIComponent(d.subject || "Request for info (matchburnlux.com)");
       var from = rfiEmail ? rfiEmail.value.trim() : "";
       var body = encodeURIComponent(from ? text + "\n\nReply to: " + from : text);
-      window.location.href = "mailto:" + (d.to || "ignite@matchburnlux.com") + "?subject=" + subject + "&body=" + body;
-      if (hint) hint.textContent = d.sent || "Your email app should open with the note ready to send.";
+      function byMail(line) {
+        window.location.href = "mailto:" + (d.to || "ignite@matchburnlux.com") + "?subject=" + subject + "&body=" + body;
+        if (hint) hint.textContent = line || d.sent || "Your email app should open with the note ready to send.";
+      }
+      if (!d.ping) { byMail(); return; }
+      /* The SE door: the note goes straight to the Bench. If the Bench is asleep, fall back to email. */
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(from)) {
+        if (hint) hint.textContent = "Add your email first, so the crew can answer.";
+        rfiEmail.focus();
+        return;
+      }
+      var trap = document.getElementById("rfi-website");
+      var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 9000);
+      rfiSend.disabled = true;
+      if (hint) hint.textContent = "Pinging the Bench...";
+      fetch(d.ping, { method: "POST", signal: stop.signal, credentials: "omit",
+        body: new URLSearchParams({ email: from, note: text, website: trap ? trap.value : "", from: "se-door" }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j.say === "sent") { rfiNote.value = ""; if (hint) hint.textContent = "Ping received. It's on the Bench, and the crew will answer by email."; }
+          else if (j.say === "email") { if (hint) hint.textContent = "That email doesn't look right. Check it and try again."; rfiEmail.focus(); }
+          else if (j.say === "busy") { if (hint) hint.textContent = "That's a lot of pings. Try again in an hour."; }
+          else { throw new Error("unexpected"); }
+        })
+        .catch(function () { byMail("The Bench is asleep. Your mail client should open with the note instead."); })
+        .then(function () { clearTimeout(timer); rfiSend.disabled = false; });
     });
   }
 
