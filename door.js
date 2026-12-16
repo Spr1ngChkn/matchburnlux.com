@@ -864,6 +864,7 @@ var Hallway = (function () {
   document.querySelectorAll('a[href="#contact"]').forEach(function (link) {
     link.addEventListener("click", function (e) {
       e.preventDefault();
+      e.stopPropagation();   // or the tap-outside rule below closes what this opens
       if (brochure.classList.contains("is-open")) {
         closeBrochure();
       }
@@ -874,6 +875,7 @@ var Hallway = (function () {
   document.querySelectorAll('a[href="#brochure"]').forEach(function (link) {
     link.addEventListener("click", function (e) {
       e.preventDefault();
+      e.stopPropagation();   // or the tap-outside rule below closes what this opens
       if (card.classList.contains("is-open")) {
         closeCard();
       }

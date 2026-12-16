@@ -370,3 +370,4 @@
 .se-page .note-card .info-links { margin-top: 0.6rem; font-size: 0.9rem; line-height: 1.5; }
 .se-page .note-card a.se-ping { display: inline-block; padding: 0.45rem 1.1rem; border: 2px solid #39e6ff; color: #39e6ff; text-decoration: none; }
 .se-page .note-card a.se-ping:hover, .se-page .note-card a.se-ping:focus-visible { background: #39e6ff; color: #06222a; }
+@media (max-width: 640px) { .se-page .contact-card .se-card-logo { display: none; } .se-page .card-privacy { font-size: 0.8rem; line-height: 1.4; } }
