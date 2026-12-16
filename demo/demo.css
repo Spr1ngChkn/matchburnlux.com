@@ -1,1 +1,2 @@
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0713;color:#ece7f7;font:19px/1.5 system-ui,sans-serif;text-align:center}main{padding:24px;max-width:420px}h1{font-size:26px;color:#39e6ff}b{color:#ffe14a;letter-spacing:.08em}a{display:inline-block;padding:14px 22px;border-radius:9px;background:#9dff3c;color:#102000;font-weight:700;text-decoration:none}small{color:#b9abd3}
+a.plain{padding:4px;background:none;color:#39e6ff;font-weight:400;text-decoration:underline}
