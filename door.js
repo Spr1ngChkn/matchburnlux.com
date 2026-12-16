@@ -106,7 +106,7 @@ function walkAcross(o) {
       ghost.setAttribute("aria-hidden", "true");
       ghost.removeAttribute("aria-label");
       ghost.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
-      ghost.querySelectorAll("button, .glass-silhouette, .under-door-floor, .tv-light, .tv-glow, .slab-edge").forEach(function (el) { el.remove(); });
+      ghost.querySelectorAll("button, .glass-silhouette, .sm-yinyang, .under-door-floor, .tv-light, .tv-glow, .slab-edge").forEach(function (el) { el.remove(); });
       var glass = ghost.querySelector(".glass");
       var lettering = ghost.querySelector(".glass-lettering");
       if (lettering) {
@@ -123,6 +123,7 @@ function walkAcross(o) {
         sil.className = "glass-silhouette";
         glass.insertBefore(sil, glass.firstChild);
       }
+      ghost.classList.add(o.lettering === SE_GLASS ? "ghost-se" : o.lettering === SM_GLASS ? "ghost-sm" : "ghost-mbl");
       ghost.style.left = realDoor.offsetLeft + "px";
       ghost.style.top = realDoor.offsetTop + "px";
       ghost.style.width = realDoor.offsetWidth + "px";
@@ -146,7 +147,7 @@ var SE_GLASS = '<div class="glass-top"><img class="se-glass-logo" src="' + DOOR_
   '<h1 class="wordmark"><span class="gold-leaf ghost-name">Spr1ngChkn</span>' +
   '<span class="gold-leaf ghost-ent">Enterprises</span></h1></div><hr class="glass-line ghost-line">' +
   '<div class="glass-bottom"><p class="gold-leaf glass-below ghost-tag">Game. Tech. Code.</p></div>';
-var MBL_GLASS = '<div class="glass-top"><h1 class="wordmark"><span class="wordmark-line gold-leaf">Matchburn</span>' +
+var MBL_GLASS = '<div class="glass-top"><img class="glass-match" src="' + DOOR_BASE + 'img/match-circle.png" alt="" width="480" height="480"><h1 class="wordmark"><span class="wordmark-line gold-leaf">Matchburn</span>' +
   '<span class="wordmark-line wordmark-line--lux gold-leaf">LUX</span></h1>' +
   '<p class="gold-leaf glass-above">Creative Consultant</p></div><hr class="glass-line">' +
   '<div class="glass-bottom"><p class="gold-leaf glass-below">Technical Services</p></div>';
