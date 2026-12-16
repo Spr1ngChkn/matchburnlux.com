@@ -335,3 +335,14 @@
     repeating-linear-gradient(100deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 9px),
     linear-gradient(to bottom, #8a3f1c 0%, #d9824f 35%, #7a3415 70%, #e3946a 100%);
 }
+
+.js .se-page .appointment-plate { background: #140a28; color: #efe6ff; border: 3px solid var(--se-cyan); box-shadow: 0 0 2rem rgba(57, 230, 255, 0.35), 0 1rem 2.5rem rgba(0, 0, 0, 0.75); }
+.js .se-page .appointment-close { border-color: var(--se-cyan); color: var(--se-cyan); }
+.se-page .appointment-title { color: #ffe14a; }
+.se-enter, .se-look { display: block; box-sizing: border-box; width: 100%; margin: 0 0 0.7rem; padding: 0.8rem 1rem; border: 2px solid var(--se-lime); border-radius: 2px; background: var(--se-lime); color: #10210a; font: inherit; font-weight: bold; letter-spacing: 0.06em; text-align: center; text-decoration: none; cursor: pointer; }
+.se-look { border-color: var(--se-purple); background: transparent; color: #efe6ff; }
+.se-enter:focus-visible, .se-look:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.se-asleep { margin: 0; font-size: 0.8rem; color: #c9b8ea; }
+.se-page::after { content: ""; position: fixed; inset: 0; z-index: 90; background: #0b0718; opacity: 0; pointer-events: none; transition: opacity 500ms ease; }
+.se-page.se-leaving::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .se-page::after { transition: none; } }

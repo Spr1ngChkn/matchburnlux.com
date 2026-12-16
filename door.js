@@ -887,6 +887,7 @@ var Hallway = (function () {
     openOverlay(brochure, brochureName);
   }
 
+  var lookingIn = false;
   function openAppointment() {
     if (busy) {
       return;
@@ -908,6 +909,14 @@ var Hallway = (function () {
         closeCard();
         closeBrochure();
       }
+      var seEnter = plate.querySelector(".se-enter");
+      if (seEnter && !lookingIn && !document.querySelector(".door:not(.door-ghost)").classList.contains("is-open")) {
+        Hallway.tone({ freq: 523, type: "triangle", duration: 0.12, gain: 0.08 });
+        Hallway.tone({ freq: 784, type: "triangle", duration: 0.2, gain: 0.08, delay: 0.1 });
+        openOverlay(plate, seEnter);
+        return;
+      }
+      lookingIn = false;
       Hallway.burst({ duration: 0.03, filterType: "highpass", freq: 3600, gain: 0.12 });
       Hallway.tone({ freq: 160, type: "sine", duration: 0.25, gain: 0.16, delay: 0.08 });
       Hallway.sweep({ from: 260, to: 700, duration: 1.2, gain: 0.06, delay: 0.25 });
@@ -945,6 +954,27 @@ var Hallway = (function () {
 
   if (plateClose) {
     plateClose.addEventListener("click", closeAppointment);
+  }
+
+  var seLook = document.querySelector(".se-look");
+  if (seLook) {
+    document.body.appendChild(plate);
+    seLook.addEventListener("click", function () {
+      closeAppointment();
+      lookingIn = true;
+      openAppointment();
+    });
+    document.querySelector(".se-enter").addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) {
+        return;
+      }
+      e.preventDefault();
+      var to = this.href;
+      Hallway.sweep({ from: 260, to: 900, duration: 0.5, gain: 0.07 });
+      document.body.classList.add("se-leaving");
+      window.setTimeout(function () { window.location.href = to; }, reduceMotion.matches ? 0 : 550);
+    });
+    window.addEventListener("pageshow", function () { document.body.classList.remove("se-leaving"); });
   }
 
   function sha256Hex(text) {

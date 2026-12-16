@@ -25,8 +25,8 @@
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="../door.css?v=20261216a">
   <link rel="stylesheet" href="../radio.css">
-  <link rel="stylesheet" href="../se.css?v=20261019d">
-  <script src="../door.js?v=20261216a" defer></script>
+  <link rel="stylesheet" href="../se.css?v=20261216b">
+  <script src="../door.js?v=20261216b" defer></script>
   <script src="../radio.js?v=20261023" defer></script>
   <script src="../se.js?v=20261023" defer></script>
 </head>
@@ -106,13 +106,10 @@
 
       <div class="appointment-plate" hidden>
         <button type="button" class="appointment-close">Close</button>
-        <p class="appointment-title">By appointment</p>
-        <form class="appointment-form" method="post" accept-charset="utf-8" autocomplete="off">
-          <label for="appointment-password">Password</label>
-          <input id="appointment-password" type="password" name="password"
-                 autocomplete="off" spellcheck="false">
-          <button type="submit">Enter</button>
-        </form>
+        <p class="appointment-title">Who's there?</p>
+        <a class="se-enter" href="https://se-door.taila0c073.ts.net/">Member passcode</a>
+        <button type="button" class="se-look">Just looking?</button>
+        <p class="se-asleep">Member page not loading? The bench is asleep. Try again later.</p>
         <p class="appointment-refusal" role="status" aria-live="polite"></p>
       </div>
 
