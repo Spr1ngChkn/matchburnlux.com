@@ -371,3 +371,4 @@
 .se-page .note-card a.se-ping { display: inline-block; padding: 0.45rem 1.1rem; border: 2px solid #39e6ff; color: #39e6ff; text-decoration: none; }
 .se-page .note-card a.se-ping:hover, .se-page .note-card a.se-ping:focus-visible { background: #39e6ff; color: #06222a; }
 @media (max-width: 640px) { .se-page .contact-card .se-card-logo { display: none; } .se-page .card-privacy { font-size: 0.8rem; line-height: 1.4; } }
+@media (max-width: 640px) { .se-page .contact-card { padding-bottom: 1rem; } .se-page .contact-card .card-privacy { position: static; transform: none; width: auto; max-width: none; margin: 0.4rem 0 0; opacity: 1; color: #cfc6ee; text-align: center; } .se-page .contact-card .list-soon { display: none; } }
