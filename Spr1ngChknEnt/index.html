@@ -23,10 +23,10 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../site.css">
-  <link rel="stylesheet" href="../door.css?v=20261216a">
+  <link rel="stylesheet" href="../door.css?v=20261217a">
   <link rel="stylesheet" href="../radio.css">
   <link rel="stylesheet" href="../se.css?v=20261216g">
-  <script src="../door.js?v=20261216d" defer></script>
+  <script src="../door.js?v=20261217a" defer></script>
   <script src="../radio.js?v=20261023" defer></script>
   <script src="../se.js?v=20261216a" defer></script>
 </head>
@@ -134,7 +134,7 @@
 
       <p class="info-line se-promise">A written quote first. You choose the parts. Nothing starts without your yes.</p>
       <p class="info-line se-promise"><b>Repairs need an account, and Recon unlocks it.</b> New clients: your first month counts toward your repair deposit.</p>
-      <p class="info-line"><a class="se-ping" href="#contact">Ping the crew</a></p>
+      <p class="info-line"><a class="se-ping" href="#contact">Ping the crew</a> <a class="se-ping" href="#list">Join the list</a></p>
 
       <details class="se-tiers">
       <summary>Memberships, opening soon</summary>
@@ -184,37 +184,11 @@
             <textarea id="rfi-note" rows="3" maxlength="2000"
                       placeholder="What's broken, or what are we building?"></textarea>
             <div class="hp" aria-hidden="true"><label for="rfi-website">Leave this empty</label><input id="rfi-website" type="text" tabindex="-1" autocomplete="off"></div>
-            <button type="button" id="rfi-send" data-ping="https://se-door.taila0c073.ts.net/ping" data-to="spr1ngchkn@matchburnlux.com" data-subject="Incoming transmission (Spr1ngChkn Enterprises)" data-empty="Type a line or two first, then transmit." data-sent="Your mail client should open with the transmission ready to send.">Transmit</button>
+            <button type="button" id="rfi-send" data-to="spr1ngchkn@matchburnlux.com" data-subject="Incoming transmission (Spr1ngChkn Enterprises)" data-empty="Type a line or two first, then transmit." data-sent="Your mail client should open with the transmission ready to send.">Transmit</button>
             <p class="rfi-hint" aria-live="polite"><span class="line">Goes straight to the Bench.</span><span class="line">The crew answers by email.</span></p>
           </div>
 
-          <form class="list-signup" hidden method="post" accept-charset="utf-8" autocomplete="on">
-            <h3 class="list-title">Join the list</h3>
-
-            <label for="list-email">Your email</label>
-            <input id="list-email" type="email" name="email" required
-                   maxlength="254" autocomplete="email" inputmode="email" spellcheck="false">
-
-            <label class="consent">
-              <input id="list-consent" type="checkbox" required>
-              <span>Yes, send me the Matchburn LUX list. I can unsubscribe any time.
-                <a href="../privacy/">Privacy</a></span>
-            </label>
-
-            <div class="hp" aria-hidden="true">
-              <label for="list-website">Leave this empty</label>
-              <input id="list-website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-
-            <input type="hidden" name="tag" value="src:mail-slot">
-            <input type="hidden" name="tag" value="consent:cv1-2026-09">
-            <input type="hidden" name="embed" value="1">
-
-            <button type="submit" disabled>Join the list</button>
-            <p class="list-note">The list opens soon.</p>
-          </form>
-          
-          <p class="list-soon">The feed goes live soon.</p>
+          <p class="list-soon"><a href="#list">Join the list</a></p>
         </div>
       </div>
 

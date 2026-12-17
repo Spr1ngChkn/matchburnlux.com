@@ -1127,3 +1127,18 @@ html::after {
 .shelf-name{margin:0 0 .3rem;font-size:1.7rem;letter-spacing:.04em}
 .shelf-line{margin:0 0 1.2rem}
 .shelf-soon{display:inline-block;margin:0;padding:.5rem .9rem;border:1px dashed currentColor}
+
+/* The list form on the contact page */
+.list-form { display: flex; flex-direction: column; gap: 0.55rem; max-width: 20rem; margin: 0.8rem auto 0; text-align: left; }
+.list-form input[type="email"] { width: 100%; box-sizing: border-box; padding: 0.6rem; font-size: 16px; }
+.list-form .list-yes { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.9rem; }
+.list-form .list-yes input { flex: none; width: 1.3rem; height: 1.3rem; margin: 0; }
+.list-form button { min-height: 44px; cursor: pointer; }
+.list-form .list-say { min-height: 1.3em; margin: 0; font-weight: bold; }
+.list-form .list-fine { margin: 0; font-size: 0.8rem; }
+.list-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.list-form.is-done > :not(.list-say):not(.list-fine) { display: none; }
+.contact-card .list-form { color-scheme: light; padding-bottom: 1rem; }
+.contact-card .list-form input[type="email"] { background: #fffaf0; color: #1b120a; border: 1px solid #5a4632; }
+.contact-card .list-form button { background: #2a180c; color: #ffe2a3; border: 0; border-radius: 4px; font: bold 1rem/1.2 "Courier New", monospace; }
+@media (max-width: 640px) { .contact-card:has(.list-form) .card-logo { display: none; } .contact-card:has(.list-form) .card-privacy { position: static; transform: none; width: auto; max-width: none; text-align: center; } }

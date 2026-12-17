@@ -9,6 +9,91 @@ var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 var SE_DOOR = document.body && document.body.getAttribute("data-door") === "se";
 var SM_DOOR = document.body && document.body.getAttribute("data-door") === "sm";
 var SIDE_DOOR = SE_DOOR || SM_DOOR;
+
+/* The lists: one per brand, all kept on the Bench. Nothing is sent from here; we only collect (owner, 2026-12-17). */
+var BENCH = "https://se-door.taila0c073.ts.net";
+var DoorList = (function () {
+  "use strict";
+  var key = SE_DOOR ? "se" : SM_DOOR ? "sm" : "mbl";
+  var root = SIDE_DOOR || /\/contact\//.test(window.location.pathname) ? "../" : "";
+  var B = {
+    mbl: { name: "Matchburn LUX", img: "img/match.png", w: 115, h: 92, title: "Get the first knock", line: "Hear first about new work, events and openings at the office.", go: "Put me on the list", done: "You're on the list. We'll knock when there's news.", mail: "ignite@matchburnlux.com" },
+    se: { name: "Spr1ngChkn", img: "img/se-chick.png", w: 160, h: 114, title: "Wake up with the crow", line: "First call when memberships open, plus streams and new builds.", go: "Count me in", done: "You're in. The rooster has your number.", mail: "spr1ngchkn@matchburnlux.com" },
+    sm: { name: "Silver Monkey", img: "img/sm-monkey-silver.png?v=2", w: 287, h: 320, title: "Walk with us", line: "Class times, and word when the soaps and salves are ready.", go: "Keep me posted", done: "Thank you. We'll be in touch, quietly.", mail: "ignite@matchburnlux.com" }
+  }[key];
+  var DAY = 86400000;
+
+  function get(store, k) { try { return store.getItem(k); } catch (e) { return null; } }
+  function set(store, k, v) { try { store.setItem(k, v); } catch (e) {  } }
+  function seen(days) {
+    set(window.localStorage, "list-rest-" + key, String(Date.now() + (days || 30) * DAY));
+    set(window.sessionStorage, "list-shown", "1");
+  }
+
+  function form(from) {
+    var f = document.createElement("form"), id = "dl-" + from;
+    f.className = "list-form";
+    f.noValidate = true;
+    f.innerHTML = '<label for="' + id + '">Your email</label>' +
+      '<input id="' + id + '" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" required>' +
+      '<label class="list-yes"><input type="checkbox" name="consent" value="yes"><span>Yes, email me ' + B.name + ' news. I can leave any time.</span></label>' +
+      '<div class="hp" aria-hidden="true"><label for="' + id + '-w">Leave this empty</label><input id="' + id + '-w" name="website" type="text" tabindex="-1" autocomplete="off"></div>' +
+      '<button type="submit">' + B.go + '</button><p class="list-say" role="status" aria-live="polite"></p>' +
+      '<p class="list-fine">No spam, never sold. <a href="' + root + 'privacy/#list">Privacy</a></p>';
+    var say = f.querySelector(".list-say"), go = f.querySelector("button");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) { say.textContent = "Check your email address."; f.email.focus(); return; }
+      if (!f.consent.checked) { say.textContent = "Tick the box so we know it's a yes."; f.consent.focus(); return; }
+      var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 9000);
+      go.disabled = true;
+      say.textContent = "One moment...";
+      fetch(BENCH + "/list", { method: "POST", signal: stop.signal, credentials: "omit",
+        body: new URLSearchParams({ email: f.email.value.trim(), consent: "yes", brand: key, website: f.website.value, from: from }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j.say === "sent") { seen(365); f.classList.add("is-done"); say.textContent = B.done; }
+          else if (j.say === "email") { say.textContent = "Check your email address."; }
+          else if (j.say === "busy") { say.textContent = "That's a lot of sign-ups. Try again in an hour."; }
+          else { throw new Error("unexpected"); }
+        })
+        .catch(function () { say.textContent = "We can't save it right now. Try later, or write to " + B.mail + "."; })
+        .then(function () { clearTimeout(timer); go.disabled = false; });
+    });
+    return f;
+  }
+
+  return {
+    key: key,
+    seen: seen,
+    form: form,
+    panel: function () {
+      var s = document.createElement("section");
+      s.id = "list";
+      s.className = "note-card door-panel list-card";
+      s.setAttribute("aria-labelledby", "list-name");
+      s.innerHTML = '<button type="button" class="panel-close">Close</button>' +
+        '<img class="list-logo" src="' + root + B.img + '" alt="" width="' + B.w + '" height="' + B.h + '">' +
+        '<h2 id="list-name" class="note-title" tabindex="-1">' + B.title + '</h2><p class="info-line">' + B.line + '</p>';
+      s.appendChild(form(key + "-door"));
+      (document.querySelector("main") || document.body).appendChild(s);
+      return s;
+    },
+    /* Once per visit, then it rests 30 days. It waits for the visitor to get past the entry words. */
+    whenReady: function (show) {
+      if (get(window.sessionStorage, "list-shown") || Number(get(window.localStorage, "list-rest-" + key)) > Date.now() || window.location.hash) { return; }
+      var calmFor = 0, last = Date.now();
+      ["pointerdown", "keydown"].forEach(function (n) { document.addEventListener(n, function () { last = Date.now(); }, true); });
+      var t = window.setInterval(function () {
+        var gate = document.getElementById("entry-gate");
+        if ((gate && !gate.hidden) || document.hidden) { return; }
+        calmFor += 1;
+        if (get(window.sessionStorage, "list-shown")) { window.clearInterval(t); return; }
+        if (calmFor >= 20 && Date.now() - last > 4000 && show()) { window.clearInterval(t); seen(); }
+      }, 1000);
+    }
+  };
+})();
 var DOOR_BASE = (document.currentScript && document.currentScript.src.replace(/door\.js(\?.*)?$/, "")) || "";
 
 var walkCues = [];
@@ -659,17 +744,6 @@ var Hallway = (function () {
     return reduceMotion.matches ? 0 : ms;
   }
 
-  document.querySelectorAll("form.list-signup").forEach(function (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      var hp = form.querySelector("#list-website");
-      if (hp && hp.value !== "") {
-        e.preventDefault();
-      }
-    });
-  });
-
   var lamp = document.querySelector(".lamp");
 
   function scheduleFlicker() {
@@ -701,6 +775,7 @@ var Hallway = (function () {
   }
 
   var doorSlab      = document.querySelector(".door-slab");
+  var listCard      = doorSlab ? DoorList.panel() : null;
   var knockLow       = document.querySelector(".knock-zone--low");
   var knockHigh      = document.querySelector(".knock-zone--high");
   var handle         = document.querySelector(".handle");
@@ -733,7 +808,7 @@ var Hallway = (function () {
   handle.setAttribute("aria-label", SIDE_DOOR ? "Open the door" : "Try the handle: by appointment only");
 
   function anyPanelOpen() {
-    return card.classList.contains("is-open") || brochure.classList.contains("is-open");
+    return card.classList.contains("is-open") || brochure.classList.contains("is-open") || listCard.classList.contains("is-open");
   }
 
   function anyOverlayOpen() {
@@ -783,6 +858,26 @@ var Hallway = (function () {
     hideNotice();
   }
 
+  function closeList() {
+    closeOverlay(listCard, knockHigh);
+  }
+
+  /* The card slides out from under the door, then grows into the pop-up by itself (owner, 2026-12-17). */
+  function slideAndGrow(panel, focusTarget, label) {
+    var tag = underDoor && underDoor.querySelector("span");
+    if (!underDoor) { openOverlay(panel, focusTarget); return; }
+    tag.textContent = label;
+    underDoor.classList.add("is-out");
+    Hallway.sweep({ duration: 0.7, from: 1200, to: 2600, gain: 0.14 });
+    window.setTimeout(function () {
+      if (!underDoor.classList.contains("is-out") || anyOverlayOpen()) { return; }
+      underDoor.classList.remove("is-out");
+      hideNotice();
+      lowerPanel.classList.remove("is-delivering");
+      openOverlay(panel, focusTarget);
+    }, pause(1250));
+  }
+
   function knock(zone) {
     if (busy || anyOverlayOpen()) {
       return;
@@ -820,8 +915,7 @@ var Hallway = (function () {
       if (zone === "low") {
         openOverlay(card, cardName);
       } else if (underDoor) {
-        underDoor.classList.add("is-out");
-        Hallway.sweep({ duration: 0.7, from: 1200, to: 2600, gain: 0.14 });
+        slideAndGrow(brochure, brochureName, "Info");
         if (!SM_DOOR) {
           Hallway.playVoice("take-a-number");
         }
@@ -848,9 +942,28 @@ var Hallway = (function () {
     underDoor.addEventListener("click", function () {
       underDoor.classList.remove("is-out");
       hideNotice();
-      openOverlay(brochure, brochureName);
+      if (underDoor.querySelector("span").textContent === "Info") { openOverlay(brochure, brochureName); }
+      else { openOverlay(listCard, listCard.querySelector("h2")); }
     });
   }
+
+  listCard.querySelector(".panel-close").addEventListener("click", closeList);
+  document.querySelectorAll('a[href="#list"]').forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      card.classList.remove("is-open");
+      brochure.classList.remove("is-open");
+      DoorList.seen();
+      openOverlay(listCard, listCard.querySelector("h2"));
+    });
+  });
+  DoorList.whenReady(function () {
+    if (busy || anyOverlayOpen() || document.hidden || (underDoor && underDoor.classList.contains("is-out")) ||
+        document.querySelector(".door").classList.contains("is-open") || document.body.classList.contains("se-leaving")) { return false; }
+    slideAndGrow(listCard, listCard.querySelector("h2"), "List");
+    return true;
+  });
 
   var cardClose = card.querySelector(".panel-close");
   var brochureClose = brochure.querySelector(".panel-close");
@@ -885,6 +998,9 @@ var Hallway = (function () {
 
   if (window.location.hash === "#contact") {
     openOverlay(card, cardName);
+  } else if (window.location.hash === "#list") {
+    DoorList.seen();
+    openOverlay(listCard, listCard.querySelector("h2"));
   } else if (window.location.hash === "#brochure") {
     openOverlay(brochure, brochureName);
   }
@@ -1064,7 +1180,9 @@ var Hallway = (function () {
         t.closest(".door:not(.door-ghost), .door-panel.is-open, .appointment-plate.is-open, .walk-cue, .door-close, .site-footer, .entry-gate")) {
       return;
     }
-    if (card.classList.contains("is-open")) {
+    if (listCard.classList.contains("is-open")) {
+      closeList();
+    } else if (card.classList.contains("is-open")) {
       closeCard();
     } else if (brochure.classList.contains("is-open")) {
       closeBrochure();
@@ -1083,7 +1201,9 @@ var Hallway = (function () {
     if (e.key !== "Escape") {
       return;
     }
-    if (card.classList.contains("is-open")) {
+    if (listCard.classList.contains("is-open")) {
+      closeList();
+    } else if (card.classList.contains("is-open")) {
       closeCard();
     } else if (brochure.classList.contains("is-open")) {
       closeBrochure();
@@ -1102,6 +1222,7 @@ var Hallway = (function () {
 (function () {
   "use strict";
 
+  document.querySelectorAll("[data-list]").forEach(function (el) { el.appendChild(DoorList.form(el.getAttribute("data-list"))); });
   var rfiSend = document.getElementById("rfi-send");
   var rfiNote = document.getElementById("rfi-note");
   var rfiEmail = document.getElementById("rfi-email");
@@ -1122,27 +1243,29 @@ var Hallway = (function () {
         window.location.href = "mailto:" + (d.to || "ignite@matchburnlux.com") + "?subject=" + subject + "&body=" + body;
         if (hint) hint.textContent = line || d.sent || "Your email app should open with the note ready to send.";
       }
-      if (!d.ping) { byMail(); return; }
-      /* The SE door: the note goes straight to the Bench. If the Bench is asleep, fall back to email. */
+      /* Every door: the note goes straight to the Bench. If the Bench is asleep, fall back to email. */
+      var W = SE_DOOR ? ["Add your email first, so the crew can answer.", "Pinging the Bench...", "Ping received. It's on the Bench, and the crew will answer by email.", "The Bench is asleep. Your mail client should open with the note instead."]
+        : SM_DOOR ? ["Add your email first, so we can answer.", "Sending...", "Received. We'll answer by email.", "We can't take it here right now. Your mail client should open with the note instead."]
+        : ["Add your email first, so the office can answer.", "Through the slot...", "The office has your note, and will answer by email.", "The slot is stuck. Your email app should open with the note instead."];
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(from)) {
-        if (hint) hint.textContent = "Add your email first, so the crew can answer.";
+        if (hint) hint.textContent = W[0];
         rfiEmail.focus();
         return;
       }
       var trap = document.getElementById("rfi-website");
       var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 9000);
       rfiSend.disabled = true;
-      if (hint) hint.textContent = "Pinging the Bench...";
-      fetch(d.ping, { method: "POST", signal: stop.signal, credentials: "omit",
-        body: new URLSearchParams({ email: from, note: text, website: trap ? trap.value : "", from: "se-door" }) })
+      if (hint) hint.textContent = W[1];
+      fetch(BENCH + "/ping", { method: "POST", signal: stop.signal, credentials: "omit",
+        body: new URLSearchParams({ email: from, note: text, website: trap ? trap.value : "", from: document.body.hasAttribute("data-door") || document.querySelector(".door") ? DoorList.key + "-door" : "contact-page" }) })
         .then(function (r) { return r.json(); })
         .then(function (j) {
-          if (j.say === "sent") { rfiNote.value = ""; if (hint) hint.textContent = "Ping received. It's on the Bench, and the crew will answer by email."; }
+          if (j.say === "sent") { rfiNote.value = ""; if (hint) hint.textContent = W[2]; }
           else if (j.say === "email") { if (hint) hint.textContent = "That email doesn't look right. Check it and try again."; rfiEmail.focus(); }
-          else if (j.say === "busy") { if (hint) hint.textContent = "That's a lot of pings. Try again in an hour."; }
+          else if (j.say === "busy") { if (hint) hint.textContent = "That's a lot of notes. Try again in an hour."; }
           else { throw new Error("unexpected"); }
         })
-        .catch(function () { byMail("The Bench is asleep. Your mail client should open with the note instead."); })
+        .catch(function () { byMail(W[3]); })
         .then(function () { clearTimeout(timer); rfiSend.disabled = false; });
     });
   }
