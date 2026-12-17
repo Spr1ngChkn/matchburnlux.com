@@ -117,3 +117,19 @@
 .log-milestone .log-stats { color: #ffe9a3; }
 @keyframes log-glow { 50% { box-shadow: 0 0 2.2rem rgba(255, 210, 60, 0.38); } }
 @media (prefers-reduced-motion: reduce) { .log-milestone { animation: none; } }
+
+/* Memberships: pick a level, one email field */
+.se-sub .shop-button[data-join] { border-style: solid; cursor: pointer; min-height: 44px; }
+.se-sub .shop-button[data-join]:hover { background: #39e6ff; color: #07040d; }
+.join-form { display: flex; flex-direction: column; gap: 0.6rem; max-width: 24rem; margin: 1.6rem auto; padding: 1.1rem; border: 2px solid #9dff3c; border-radius: 6px; background: rgba(10, 4, 20, 0.75); color-scheme: dark; }
+.join-form[hidden], .shop-button[hidden] { display: none; }
+.se-sub .join-form h2, .join-form > p { margin: 0; text-align: center; }
+.join-form select, .join-form input[type="email"] { width: 100%; box-sizing: border-box; min-height: 44px; padding: 0.6rem 0.7rem; border: 1px solid #39e6ff; border-radius: 4px; background: #0b0614; color: #e6e0ff; font: 16px/1.3 system-ui, sans-serif; }
+.join-form .join-yes { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.9rem; line-height: 1.4; }
+.join-form .join-yes input { flex: none; width: 1.3rem; height: 1.3rem; margin: 0; }
+.join-form button { min-height: 44px; border: 0; border-radius: 4px; background: #9dff3c; color: #102000; font: inherit; font-weight: bold; cursor: pointer; }
+.join-form .join-say { min-height: 1.4em; color: #9dff3c; font-weight: bold; }
+.join-form .join-fine { font-size: 0.8rem; }
+.join-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.join-form.is-done > :not(.join-say):not(.join-fine):not(h2) { display: none; }
+.join-form :focus-visible { outline: 2px solid #ffb35c; outline-offset: 2px; }

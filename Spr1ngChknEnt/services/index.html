@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+        content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src https://se-door.taila0c073.ts.net; form-action 'none'; base-uri 'none'; object-src 'none'">
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex, nofollow">
   <title>Membership &amp; Services · Spr1ngChkn Enterprises</title>
@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png">
   <link rel="stylesheet" href="../../site.css">
   <link rel="stylesheet" href="../../se.css?v=20261010c">
-  <link rel="stylesheet" href="../se-pages.css?v=20261010c">
+  <link rel="stylesheet" href="../se-pages.css?v=20261217c">
 </head>
 <body class="page se-page se-sub">
 
@@ -33,7 +33,7 @@
       <li>New clients: your first month counts toward your repair deposit.</li>
       <li>You get a written quote, choose the parts, and follow the repair from intake to ready.</li>
     </ul>
-    <p class="se-services-note">Opening soon. See how it works now: <a href="../../demo/?from=services">try the demo</a>. Passcode: SUNRISE</p>
+    <p class="se-services-note">See how it works now: <a href="../../demo/?from=services">try the demo</a>. Passcode: SUNRISE</p>
 
     <h2>Membership</h2>
     <p>Recon unlocks your account. Operator and Squad Lead go deeper.</p>
@@ -42,28 +42,48 @@
         <h2>Recon</h2>
         <p>Your account, which opens the door to repairs. The content, first: member posts in The Log, guides, streams and clips, plus drops and offers nobody else sees.</p>
         <p class="price">$21 / month</p>
-        <button type="button" class="shop-button" disabled>Opening soon</button>
+        <button type="button" class="shop-button" data-join="recon" hidden>Get in line</button>
       </li>
       <li class="product">
         <h2>Operator</h2>
         <p>Everything in Recon, a monthly check-up, 30 minutes of remote support a month and 15% off Unlockables.</p>
         <p class="price">$67 / month</p>
-        <button type="button" class="shop-button" disabled>Opening soon</button>
+        <button type="button" class="shop-button" data-join="operator" hidden>Get in line</button>
       </li>
       <li class="product">
         <h2>Squad Lead</h2>
         <p>Everything in Operator, 60 minutes of remote support a month and a priority spot in the queue.</p>
         <p class="price">$99 / month</p>
-        <button type="button" class="shop-button" disabled>Opening soon</button>
+        <button type="button" class="shop-button" data-join="squad" hidden>Get in line</button>
       </li>
       <li class="product">
         <h2>Raid Day</h2>
         <p>A full day on your setup, booked ahead, on site or remote.</p>
         <p class="price">$950 / day</p>
-        <button type="button" class="shop-button" disabled>Opening soon</button>
+        <button type="button" class="shop-button" data-join="raid" hidden>Get in line</button>
       </li>
     </ul>
     <p class="se-services-note">Billed monthly. Cancel anytime.</p>
+
+    <form id="join-form" class="join-form" novalidate hidden>
+      <h2 id="join">Get in line</h2>
+      <p>Tell us which one you want. No payment now. We'll email you when it opens.</p>
+      <label for="join-level">I want</label>
+      <select id="join-level" name="level">
+        <option value="recon">Recon, $21 a month</option>
+        <option value="operator">Operator, $67 a month</option>
+        <option value="squad">Squad Lead, $99 a month</option>
+        <option value="raid">Raid Day, $950 a day</option>
+      </select>
+      <label for="join-email">Your email</label>
+      <input id="join-email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" required>
+      <label class="join-yes"><input type="checkbox" name="consent" value="yes"><span>Yes, email me about memberships and Spr1ngChkn news. I can leave any time.</span></label>
+      <div class="hp" aria-hidden="true"><label for="join-website">Leave this empty</label><input id="join-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <button type="submit">Save my place</button>
+      <p class="join-say" role="status" aria-live="polite"></p>
+      <p class="join-fine">No spam, never sold. <a href="../../privacy/#list">Privacy</a></p>
+    </form>
+    <noscript><p>To get in line, write to <a href="mailto:spr1ngchkn@matchburnlux.com">spr1ngchkn@matchburnlux.com</a> and say which one you want.</p></noscript>
 
     <h2>Unlockables: Loadouts</h2>
     <ul class="se-services">
@@ -115,5 +135,6 @@
     <p class="fine">&copy; 2017&ndash;2026 Spr1ngChkn Enterprises &middot; All rights reserved</p>
   </footer>
 
+<script src="../join.js?v=20261217c"></script>
 </body>
 </html>
