@@ -22,7 +22,7 @@
 
   var CHANNELS = [
     { name: "Mimo", href: "https://getmimo.com/invite/inhibz" },
-    { name: "twitch.tv/spr1ngchkn", href: "https://www.twitch.tv/spr1ngchkn" },
+    { name: "twitch.tv/spr1ngchkn", href: "https://www.twitch.tv/spr1ngchkn", stream: true },
     { name: "Discord", href: "https://discord.gg/PkWJ9Hkf4" },
     { name: "github.com/Spr1ngChkn", href: "https://github.com/Spr1ngChkn" },
     { name: "Buy me a coffee", href: "https://buymeacoffee.com/spr1ngchkn" },
@@ -38,6 +38,16 @@
     { name: "Apple", href: "https://www.apple.com/" },
     { name: "Microsoft", href: "https://www.microsoft.com/" }
   ];
+
+  var air = document.querySelector(".tv-air");
+  function askAir() {
+    if (!air || !window.fetch) { return; }
+    fetch("https://se-door.taila0c073.ts.net/air", { credentials: "omit" }).then(function (r) { return r.json(); }).then(function (a) {
+      air.querySelector("b").textContent = a.title;
+      air.querySelector("span").textContent = a.sub;
+      air.classList.toggle("is-up", !!a.up);
+    }).catch(function () {  });
+  }
 
   var CHANNEL_MS = reduceMotion.matches ? 9000 : 4200;
   var POWERED_MS = reduceMotion.matches ? 5000 : 1400;
@@ -62,6 +72,7 @@
     light.setAttribute("data-channel", String(ch % 4));
     var chick = light.querySelector(".tv-chick");
     if (chick) { chick.hidden = !!c.home; }
+    if (air) { air.hidden = !c.stream; }
   }
 
   function showPowered() {
@@ -78,6 +89,8 @@
       return;
     }
     started = true;
+    askAir();
+    window.setInterval(askAir, 120000);
     showChannel();
     showPowered();
     window.setInterval(function () {

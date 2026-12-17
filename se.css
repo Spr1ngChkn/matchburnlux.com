@@ -107,6 +107,23 @@
   100% { filter: brightness(0.9); }
 }
 
+.tv-air {
+  margin: 0;
+  color: #120a22;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+  font-size: calc(var(--u) * 3.4);
+}
+.tv-air[hidden] { display: none; }
+.tv-air b {
+  display: block;
+  font-size: calc(var(--u) * 7);
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.tv-air.is-up b { color: #b3123f; }
+
 .tv-channel {
   display: flex;
   flex-direction: column;
