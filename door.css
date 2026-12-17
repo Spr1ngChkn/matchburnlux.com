@@ -2016,3 +2016,7 @@ html.js body.door-page .contact-card .list-soon a { display: inline-block; paddi
   body.door-page:not(.se-page):not(.sm-page) .contact-card .card-privacy { position: static; transform: none; width: auto; max-width: none; margin: 0.4rem 0 0; font-size: 0.8rem; line-height: 1.4; text-align: center; }
 }
 .sm-page .contact-card .list-soon, .sm-page .contact-card .card-privacy { color: #cfd6e6; opacity: 1; }
+/* One email field; a tick box adds the list */
+.card-message .also-list { display: flex; align-items: flex-start; gap: 0.6rem; max-width: 20rem; margin: 0.4rem auto; text-align: left; text-transform: none; letter-spacing: 0; line-height: 1.4; cursor: pointer; }
+.card-message .also-list input { flex: none; width: 1.3rem; height: 1.3rem; margin: 0; }
+body.door-page:not(.se-page):not(.sm-page) .also-list { color-scheme: light; }

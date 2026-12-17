@@ -30,6 +30,14 @@ var DoorList = (function () {
     set(window.sessionStorage, "list-shown", "1");
   }
 
+  function send(email, from, website) {
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 9000);
+    return fetch(BENCH + "/list", { method: "POST", signal: stop.signal, credentials: "omit",
+      body: new URLSearchParams({ email: email, consent: "yes", brand: key, website: website, from: from }) })
+      .then(function (r) { clearTimeout(timer); return r.json(); })
+      .then(function (j) { if (j.say === "sent") { seen(365); } return j.say; });
+  }
+
   function form(from) {
     var f = document.createElement("form"), id = "dl-" + from;
     f.className = "list-form";
@@ -45,20 +53,17 @@ var DoorList = (function () {
       e.preventDefault();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) { say.textContent = "Check your email address."; f.email.focus(); return; }
       if (!f.consent.checked) { say.textContent = "Tick the box so we know it's a yes."; f.consent.focus(); return; }
-      var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 9000);
       go.disabled = true;
       say.textContent = "One moment...";
-      fetch(BENCH + "/list", { method: "POST", signal: stop.signal, credentials: "omit",
-        body: new URLSearchParams({ email: f.email.value.trim(), consent: "yes", brand: key, website: f.website.value, from: from }) })
-        .then(function (r) { return r.json(); })
-        .then(function (j) {
-          if (j.say === "sent") { seen(365); f.classList.add("is-done"); say.textContent = B.done; }
-          else if (j.say === "email") { say.textContent = "Check your email address."; }
-          else if (j.say === "busy") { say.textContent = "That's a lot of sign-ups. Try again in an hour."; }
+      send(f.email.value.trim(), from, f.website.value)
+        .then(function (got) {
+          if (got === "sent") { f.classList.add("is-done"); say.textContent = B.done; }
+          else if (got === "email") { say.textContent = "Check your email address."; }
+          else if (got === "busy") { say.textContent = "That's a lot of sign-ups. Try again in an hour."; }
           else { throw new Error("unexpected"); }
         })
         .catch(function () { say.textContent = "We can't save it right now. Try later, or write to " + B.mail + "."; })
-        .then(function () { clearTimeout(timer); go.disabled = false; });
+        .then(function () { go.disabled = false; });
     });
     return f;
   }
@@ -66,7 +71,8 @@ var DoorList = (function () {
   return {
     key: key,
     seen: seen,
-    form: form,
+    name: B.name,
+    send: send,
     panel: function () {
       var s = document.createElement("section");
       s.id = "list";
@@ -1222,16 +1228,21 @@ var Hallway = (function () {
 (function () {
   "use strict";
 
-  document.querySelectorAll("[data-list]").forEach(function (el) { el.appendChild(DoorList.form(el.getAttribute("data-list"))); });
   var rfiSend = document.getElementById("rfi-send");
   var rfiNote = document.getElementById("rfi-note");
   var rfiEmail = document.getElementById("rfi-email");
   if (rfiSend && rfiNote) {
+    /* One email field does both jobs: a note, the list, or the two together (owner, 2026-12-17). */
+    var also = document.createElement("label");
+    also.className = "also-list";
+    also.innerHTML = '<input type="checkbox" id="rfi-list"><span>Yes, email me ' + DoorList.name + ' news. I can leave any time.</span>';
+    rfiNote.insertAdjacentElement("afterend", also);
+    var alsoBox = also.querySelector("input");
     rfiSend.addEventListener("click", function () {
       var hint = document.querySelector(".rfi-hint");
       var text = rfiNote.value.trim();
       var d = rfiSend.dataset;
-      if (!text) {
+      if (!text && !alsoBox.checked) {
         if (hint) hint.textContent = d.empty || "Write a line or two first, then leave the note.";
         rfiNote.focus();
         return;
@@ -1253,14 +1264,28 @@ var Hallway = (function () {
         return;
       }
       var trap = document.getElementById("rfi-website");
+      var page = document.querySelector(".door") ? DoorList.key + "-door" : "contact-page";
+      function joinToo(line) {
+        if (!alsoBox.checked) { return; }
+        return DoorList.send(from, page, trap ? trap.value : "").then(function (got) {
+          if (got !== "sent") { throw new Error("list"); }
+          alsoBox.checked = false;
+          if (hint) hint.textContent = line + "You're on the list.";
+        }).catch(function () { if (hint) hint.textContent = line + "We couldn't add you to the list just now. Try again later."; });
+      }
+      if (!text) {
+        rfiSend.disabled = true;
+        joinToo("").then(function () { rfiSend.disabled = false; });
+        return;
+      }
       var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 9000);
       rfiSend.disabled = true;
       if (hint) hint.textContent = W[1];
       fetch(BENCH + "/ping", { method: "POST", signal: stop.signal, credentials: "omit",
-        body: new URLSearchParams({ email: from, note: text, website: trap ? trap.value : "", from: document.body.hasAttribute("data-door") || document.querySelector(".door") ? DoorList.key + "-door" : "contact-page" }) })
+        body: new URLSearchParams({ email: from, note: text, website: trap ? trap.value : "", from: page }) })
         .then(function (r) { return r.json(); })
         .then(function (j) {
-          if (j.say === "sent") { rfiNote.value = ""; if (hint) hint.textContent = W[2]; }
+          if (j.say === "sent") { rfiNote.value = ""; if (hint) hint.textContent = W[2]; return joinToo(W[2] + " "); }
           else if (j.say === "email") { if (hint) hint.textContent = "That email doesn't look right. Check it and try again."; rfiEmail.focus(); }
           else if (j.say === "busy") { if (hint) hint.textContent = "That's a lot of notes. Try again in an hour."; }
           else { throw new Error("unexpected"); }
